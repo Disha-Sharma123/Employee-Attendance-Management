@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Attendance Hashing Visualizer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <p class="eyebrow">DATA STRUCTURES PROJECT</p>
+    <h1>Employee Attendance Management System</h1>
+    <p>Hashing techniques and linked-list operations visualizer</p>
+  </div>
+  <span class="header-pill">DSA VISUALIZER</span>
+</header>
+
+<main class="container">
+  <section class="panel">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">EMPLOYEE RECORD</p>
+        <h2>Add Employee</h2>
+      </div>
+      <span class="counter" id="employeeCount">0 employees</span>
+    </div>
+
+    <form id="employeeForm">
+      <div class="form-grid">
+        <label>Employee ID
+          <input type="number" id="empId" min="0" required>
+        </label>
+
+        <label>Employee Name
+          <input type="text" id="empName" required>
+        </label>
+
+        <label>Department
+          <input type="text" id="department" required>
+        </label>
+
+        <label>Designation
+          <input type="text" id="designation" required>
+        </label>
+
+        <label>Days Present (this month)
+          <input type="number" id="daysPresent" min="0" required>
+        </label>
+
+        <label>Working Days (this month)
+          <input type="number" id="workingDays" min="1" required>
+        </label>
+
+        <label>Monthly Attendance Percentage
+          <input type="text" id="attendancePercentage" readonly>
+        </label>
+      </div>
+
+      <div class="form-actions">
+        <button class="primary-btn" type="submit">Add Employee</button>
+        <button class="secondary-btn" type="reset">Clear Form</button>
+        <button class="danger-btn" type="button" id="clearAllBtn">
+          Clear All Data
+        </button>
+      </div>
+
+      <p id="formMessage" class="message"></p>
+    </form>
+  </section>
+
+  <section class="panel">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">MASTER RECORDS</p>
+        <h2>Employee Linked List</h2>
+      </div>
+    </div>
+
+    <p class="helper">
+      Employee records are connected as nodes.
+      Each hashing method also maintains its own linked list.
+    </p>
+
+    <div id="masterList" class="linked-list"></div>
+  </section>
+
+  <div class="intro-row">
+    <div>
+      <p class="eyebrow">COLLISION RESOLUTION</p>
+      <h2>Hashing Visualizers</h2>
+      <p class="helper">
+        Each method works independently.
+        Use Next Step to advance only the selected method.
+      </p>
+    </div>
+
+    <span class="table-size">Table Size: 10 · Indices 0–9</span>
+  </div>
+
+  <section class="visualizer-grid" id="visualizers"></section>
+
+  <section class="panel comparison-section">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">PERFORMANCE ANALYSIS</p>
+        <h2>Hashing Method Comparison</h2>
+      </div>
+
+      <button class="primary-btn" id="benchmarkBtn">
+        Run Benchmark
+      </button>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <span>Employees</span>
+        <strong id="totalEmployees">0</strong>
+      </div>
+
+      <div class="stat-box">
+        <span>Linear Probes</span>
+        <strong id="linearTotalProbes">0</strong>
+      </div>
+
+      <div class="stat-box">
+        <span>Quadratic Probes</span>
+        <strong id="quadraticTotalProbes">0</strong>
+      </div>
+
+      <div class="stat-box">
+        <span>Double Hash Probes</span>
+        <strong id="doubleTotalProbes">0</strong>
+      </div>
+
+      <div class="stat-box">
+        <span>Linear Load Factor</span>
+        <strong id="overallLoadFactor">0.00%</strong>
+      </div>
+    </div>
+
+    <div class="complexity-grid">
+      <div class="complexity-card">
+        <h3>Average Case</h3>
+        <p>Insertion / Search / Delete</p>
+        <strong>O(1)</strong>
+        <small>
+          When load factor is low and hashing distributes keys well.
+        </small>
+      </div>
+
+      <div class="complexity-card">
+        <h3>Worst Case</h3>
+        <p>Insertion / Search / Delete</p>
+        <strong>O(n)</strong>
+        <small>
+          When many keys collide or the table becomes crowded.
+        </small>
+      </div>
+
+      <div class="complexity-card">
+        <h3>Space Complexity</h3>
+        <p>Hash table</p>
+        <strong>O(m)</strong>
+        <small>m = table capacity (10 slots in this visualizer).</small>
+      </div>
+    </div>
+
+    <div class="chart-grid">
+      <div class="chart-card">
+        <h3>Total Probes</h3>
+        <canvas id="probeChart" width="600" height="300"></canvas>
+      </div>
+
+      <div class="chart-card">
+        <h3>Insertion Execution Time</h3>
+        <canvas id="timeChart" width="600" height="300"></canvas>
+        <p id="benchmarkMessage" class="small-note">
+          Click Run Benchmark to compare the methods.
+        </p>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Inserted</th>
+            <th>Probes</th>
+            <th>Collisions</th>
+            <th>Average Probes</th>
+            <th>Load Factor</th>
+            <th>Last Operation Time</th>
+            <th>Benchmark Time</th>
+          </tr>
+        </thead>
+
+        <tbody id="comparisonBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    Employee Attendance Management System · Hashing Visualizer
+  </footer>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
